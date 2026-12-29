@@ -1,0 +1,57 @@
+---
+import type { Education } from "../data/profile";
+
+interface Props {
+  entries: Education[];
+}
+
+const { entries } = Astro.props;
+const years = [2023, 2024, 2025, 2026];
+
+// The security policy blocks style attributes, so positions are classes.
+const starts = ["col-start-1", "col-start-2", "col-start-3", "col-start-4"];
+const spans = ["col-span-1", "col-span-2", "col-span-3", "col-span-4"];
+const colours = ["bg-royal text-white", "bg-gold", "bg-madder text-white"];
+---
+
+<div class="mt-8">
+  <div
+    class="grid grid-cols-4 font-display text-lg font-bold sm:text-2xl"
+    aria-hidden="true"
+  >
+    {years.map((year) => (
+      <span>{year}</span>
+    ))}
+  </div>
+  <ul class="mt-4 space-y-10">
+    {entries.map((entry, i) => {
+      const start = starts[entry.from - years[0]];
+      return (
+        <li class="grid grid-cols-4">
+          <p
+            class:list={[
+              "bar px-3 py-2 font-semibold whitespace-nowrap",
+              start,
+              spans[entry.to - entry.from],
+              colours[i % colours.length],
+            ]}
+          >
+            {entry.from === entry.to
+              ? entry.from
+              : `${entry.from} – ${entry.to}`}
+          </p>
+          <div
+            class:list={[
+              "col-span-4 mt-3 md:col-end-5",
+              entry.from === 2024 && "md:col-start-2",
+            ]}
+          >
+            <h4 class="text-xl font-bold sm:text-2xl">{entry.title}</h4>
+            <p class="mt-1 text-slate">{entry.place}</p>
+            {entry.details && <p class="mt-2 max-w-prose">{entry.details}</p>}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</div>

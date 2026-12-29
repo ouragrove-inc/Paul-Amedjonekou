@@ -12,7 +12,7 @@ test("name, goal and contact link fit the first phone screen", async ({
   const main = page.getByRole("main");
   for (const item of [
     main.getByRole("heading", { level: 1 }),
-    main.getByText("stage en ressources humaines", { exact: true }).first(),
+    main.getByText("Je recherche un stage en ressources humaines."),
     main.getByRole("link", { name: "Me contacter" }),
   ]) {
     await expect(item).toBeInViewport({ ratio: 1 });
@@ -47,19 +47,20 @@ test("email is visible and opens a message", async ({ page }) => {
 test("partial knowledge is described as partial", async ({ page }) => {
   const skills = page.locator("#competences");
   await expect(skills).toContainText("Notions de paie et de droit du travail");
-  await expect(skills).toContainText("Anglais : niveau élémentaire");
+  await expect(
+    skills.getByRole("listitem").filter({ hasText: "Anglais" }),
+  ).toContainText("Niveau élémentaire");
 });
 
 test("unconfirmed dates are left out", async ({ page }) => {
-  const entry = page
-    .locator("#parcours li")
-    .filter({ hasText: "Animateur de groupes" });
+  const entry = page.locator("#experience");
+  await expect(entry).toContainText("Animateur de groupes");
   await expect(entry).not.toContainText(/\d{4}/);
   await expect(page.getByRole("main")).not.toContainText(/à compléter|\[|\]/);
 });
 
 test("no photos", async ({ page }) => {
-  await expect(page.locator("img, picture, video")).toHaveCount(0);
+  await expect(page.locator("img, picture, video, svg image")).toHaveCount(0);
 });
 
 test("404 page has no section links", async ({ page }) => {

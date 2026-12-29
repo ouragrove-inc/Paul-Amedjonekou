@@ -1,0 +1,136 @@
+---
+// An original drawing of cloth sewn from woven strips. Blocks alternate
+// between neighbouring strips, the way strip-woven cloth is assembled.
+interface Props {
+  id: string;
+  // Ends in strips of uneven length with a fringe, instead of filling its box.
+  hanging?: boolean;
+}
+
+const { id, hanging = false } = Astro.props;
+
+const cell = 40;
+const rows = 16;
+const lengths = [
+  14, 15, 13, 15, 14, 15, 13, 14, 15, 14, 13, 15, 14, 15, 13, 14, 15, 13, 14,
+  15, 14, 13, 15, 14, 15, 13, 14, 15,
+];
+// Each strip keeps one dominant colour, so it stays a clean band of light once
+// it is blurred behind glass. Night strips leave the eye somewhere to rest.
+const strips = [
+  ["warp", "comb"],
+  ["bars", "night"],
+  ["night", "diamond"],
+  ["warp-red", "bars"],
+  ["warp", "diamond"],
+  ["night", "comb"],
+];
+// A glass edge is too thin to show a whole diamond, so there it is left out.
+const block = (strip: number, row: number, edge: boolean) => {
+  const name = strips[strip][(strip + row + Math.floor(row / 4)) % 2];
+  return edge && name === "diamond" ? "night" : name;
+};
+const range = (length: number) => Array.from({ length }, (_, i) => i);
+---
+
+<svg
+  class="cloth"
+  aria-hidden="true"
+  focusable="false"
+  viewBox={`0 0 ${lengths.length * cell} ${rows * cell}`}
+  preserveAspectRatio="xMinYMax slice"
+>
+  <defs>
+    <g id={`${id}-warp`}>
+      <path fill="#2b45c4" d="M0 0h40v40H0z"></path>
+      <path fill="#f6b91a" d="M5 0h3v40H5zM31 0h3v40h-3z"></path>
+      <path fill="#fff" d="M15 0h2v40h-2zM22 0h2v40h-2z"></path>
+    </g>
+    <g id={`${id}-warp-red`}>
+      <path fill="#c93421" d="M0 0h40v40H0z"></path>
+      <path fill="#f6b91a" d="M10 0h4v40h-4zM25 0h4v40h-4z"></path>
+      <path fill="#17194a" d="M18 0h3v40h-3z"></path>
+    </g>
+    <g id={`${id}-bars`}>
+      <path fill="#f6b91a" d="M0 0h40v40H0z"></path>
+      <path fill="#17194a" d="M0 6h40v5H0zM0 29h40v5H0z"></path>
+      <path fill="#c93421" d="M0 16h40v8H0z"></path>
+    </g>
+    <g id={`${id}-diamond`}>
+      <path fill="#17194a" d="M0 0h40v40H0z"></path>
+      <path
+        fill="#fff"
+        d="M17 4h5v5h5v5h5v5h5v3h-5v5h-5v5h-5v5h-5v-5h-5v-5H7v-5H2v-3h5v-5h5V9h5z"
+      ></path>
+      <path fill="#c93421" d="M15 16h9v9h-9z"></path>
+    </g>
+    <g id={`${id}-night`}>
+      <path fill="#17194a" d="M0 0h40v40H0z"></path>
+      <path fill="#2b45c4" d="M5 0h3v40H5zM31 0h3v40h-3z"></path>
+      <path fill="#f6b91a" d="M19 0h1.5v40H19z"></path>
+    </g>
+    <g id={`${id}-comb`}>
+      <path fill="#2b45c4" d="M0 0h40v40H0z"></path>
+      <path
+        fill="#f6b91a"
+        d="M0 0h40v4H0zM0 36h40v4H0zM4 8h4v10H4zM13 8h4v10h-4zM22 8h4v10h-4zM31 8h4v10h-4zM4 22h4v10H4zM13 22h4v10h-4zM22 22h4v10h-4zM31 22h4v10h-4z"
+      ></path>
+    </g>
+    {["tile", "edge"].map((name) => (
+      <pattern
+        id={`${id}-${name}`}
+        width={cell * 6}
+        height={cell * 8}
+        patternUnits="userSpaceOnUse"
+      >
+        {range(6).map((strip) =>
+          range(8).map((row) => (
+            <use
+              href={`#${id}-${block(strip, row, name === "edge")}`}
+              x={strip * cell}
+              y={row * cell}
+            />
+          )),
+        )}
+        <path
+          fill="#17194a"
+          d={range(6)
+            .map((strip) => `M${strip * cell + 39} 0h1v320h-1z`)
+            .join("")}
+        />
+      </pattern>
+    ))}
+    <pattern
+      id={`${id}-thread`}
+      width="2"
+      height="2"
+      patternUnits="userSpaceOnUse"
+    >
+      <path fill="#17194a" fill-opacity=".14" d="M0 0h2v.7H0z"></path>
+    </pattern>
+  </defs>
+  {lengths.map((length, strip) => {
+    const height = (hanging ? length : rows) * cell;
+    return (
+      <g class="strip">
+        {["tile", "thread"].map((layer) => (
+          <rect
+            x={strip * cell}
+            width={cell}
+            height={height}
+            fill={`url(#${id}-${layer})`}
+          />
+        ))}
+        {hanging && (
+          <path
+            stroke="#f6b91a"
+            stroke-width="1.5"
+            d={range(8)
+              .map((i) => `M${strip * cell + 2 + i * 5} ${height}v14`)
+              .join("")}
+          />
+        )}
+      </g>
+    );
+  })}
+</svg>

@@ -91,7 +91,7 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("main")).toContainText("n’existe pas");
     await page.getByRole("link", { name: "Retour à l’accueil" }).click();
     await expect(page.getByRole("main")).toContainText(
-      "stage en ressources humaines",
+      "Je recherche un stage en ressources humaines",
     );
   });
 });

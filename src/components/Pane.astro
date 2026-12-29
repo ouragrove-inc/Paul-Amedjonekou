@@ -1,0 +1,33 @@
+---
+// A sheet of glass lying on cloth. The rim repeats the cloth at a smaller
+// scale, the way a thick edge bends what is behind it. It is drawn rather than
+// filtered because only Chromium can bend a backdrop with an SVG filter.
+import Cloth from "./Cloth.astro";
+
+interface Props {
+  id: string;
+  hanging?: boolean;
+  class?: string;
+}
+
+const { id, hanging, class: className } = Astro.props;
+---
+
+<div class:list={["stage", hanging && "stage-hanging", className]}>
+  <Cloth id={id} hanging={hanging} />
+  <div class="wrap">
+    <div class="pane glass">
+      <div class="rim">
+        <svg
+          class="cloth"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 1120 640"
+        >
+          <rect width="1120" height="640" fill={`url(#${id}-edge)`}></rect>
+        </svg>
+      </div>
+      <slot />
+    </div>
+  </div>
+</div>

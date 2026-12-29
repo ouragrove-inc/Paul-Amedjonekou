@@ -24,9 +24,9 @@ for (const path of ["/", "/adresse-inconnue"]) {
         errors.push(message.text());
     });
     await page.goto(path, { waitUntil: "networkidle" });
-    await expect(page.locator("body")).toHaveCSS(
+    await expect(page.getByRole("contentinfo")).toHaveCSS(
       "background-color",
-      "rgb(251, 250, 247)",
+      "rgb(23, 25, 74)",
     );
     expect(errors).toEqual([]);
   });
