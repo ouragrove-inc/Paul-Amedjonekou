@@ -1,5 +1,5 @@
 ---
-import Cloth from "../components/Cloth.astro";
+import Pane from "../components/Pane.astro";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -7,21 +7,15 @@ import Base from "../layouts/Base.astro";
   title="Page introuvable – Paul Amedjonekou"
   description="La page demandée n’existe pas ou a été déplacée."
 >
-  <div class="on-dark flex flex-1 flex-col">
-    <div class="wrap flex-1 py-16 sm:py-28">
-      <h1 class="condensed text-6xl leading-none sm:text-8xl">
-        Page introuvable
-      </h1>
-      <p class="mt-6 max-w-prose text-xl">
-        La page demandée n’existe pas ou a été déplacée.
-      </p>
-      <a
-        href="/"
-        class="mt-8 inline-block bg-gold px-7 py-3.5 text-lg font-bold text-indigo hover:bg-white"
-      >
-        Retour à l’accueil
-      </a>
-    </div>
-    <Cloth id="bande" variant="band" class="h-20 w-full" />
-  </div>
+  <Pane id="tenture" class="flex-1">
+    <h1 class="condensed text-6xl leading-none sm:text-8xl">
+      Page introuvable
+    </h1>
+    <p class="mt-6 max-w-prose text-xl">
+      La page demandée n’existe pas ou a été déplacée.
+    </p>
+    <a href="/" class="button mt-8">
+      Retour à l’accueil
+    </a>
+  </Pane>
 </Base>

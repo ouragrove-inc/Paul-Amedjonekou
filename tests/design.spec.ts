@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Response } from "@playwright/test";
+import { readPixels } from "./pixels";
 
 const sizes = [
   { width: 360, height: 640 },
@@ -9,43 +10,32 @@ const sizes = [
 // Finds where the white letters of an element start and end, in pixels.
 async function letterEdges(page: Page, selector: string) {
   const box = (await page.locator(selector).boundingBox())!;
-  const { width } = page.viewportSize()!;
-  // The middle of the line, clear of the letters above and below.
+  // The middle of the line, clear of the letters above and below, and no wider
+  // than the glass, because the cloth around it has white threads too.
   const clip = {
-    x: 0,
+    x: Math.floor(box.x) - 10,
     y: box.y + box.height * 0.45,
-    width,
+    width: Math.ceil(box.width) + 20,
     height: box.height * 0.3,
   };
-  const png = (await page.screenshot({ clip })).toString("base64");
-  // The site's policy blocks data images, so read the pixels on a blank page.
-  const blank = await page.context().newPage();
-  const edges = await blank.evaluate(
-    async ({ png, limit }) => {
-      const image = new Image();
-      image.src = `data:image/png;base64,${png}`;
-      await image.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext("2d")!;
-      context.drawImage(image, 0, 0);
-      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+  const edges = await readPixels(
+    page,
+    clip,
+    ({ data, width }) => {
       let left = Infinity;
       let right = 0;
       for (let i = 0; i < data.length; i += 4) {
-        const x = (i / 4) % canvas.width;
-        if (x < limit && data[i] > 200 && data[i + 2] > 200) {
+        const x = (i / 4) % width;
+        if (data[i] > 200 && data[i + 2] > 200) {
           left = Math.min(left, x);
           right = Math.max(right, x);
         }
       }
       return { left, right };
     },
-    { png, limit: box.x + box.width + 10 },
+    null,
   );
-  await blank.close();
-  return edges;
+  return { left: clip.x + edges.left, right: clip.x + edges.right };
 }
 
 test.describe("still", () => {
@@ -63,25 +53,45 @@ test.describe("still", () => {
       expect(Math.abs(wide.right - narrow.right)).toBeLessThan(tolerance);
     });
 
-    test(`cloth never covers the text at ${size.width}px`, async ({ page }) => {
+    test(`nothing covers the text on glass at ${size.width}px`, async ({
+      page,
+    }) => {
       await page.setViewportSize(size);
       await page.goto("/");
-      const cloths = await page.locator("svg:visible").all();
-      expect(cloths.length).toBeGreaterThan(0);
       const texts = await page
-        .locator("nav a, h1 span, h1 ~ p, h1 ~ a, #contact a")
+        .locator("h1 span, h1 ~ p, h1 ~ a, #contact h2, #contact p, #contact a")
         .all();
-      for (const cloth of cloths) {
-        const a = (await cloth.boundingBox())!;
-        for (const text of texts) {
-          const b = (await text.boundingBox())!;
-          const overlaps =
-            a.x < b.x + b.width &&
-            b.x < a.x + a.width &&
-            a.y < b.y + b.height &&
-            b.y < a.y + a.height;
-          expect(overlaps, await text.innerText()).toBe(false);
-        }
+      expect(texts.length).toBe(7);
+      for (const text of texts) {
+        await text.scrollIntoViewIfNeeded();
+        const onTop = await text.evaluate((element) => {
+          const box = element.getBoundingClientRect();
+          return [0.02, 0.5, 0.98].every((part) =>
+            element.contains(
+              document.elementFromPoint(
+                box.x + box.width * part,
+                box.y + box.height / 2,
+              ),
+            ),
+          );
+        });
+        expect(onTop, await text.innerText()).toBe(true);
+        // The rim is drawn above the glass, so text must stay inside it.
+        const inside = await text.evaluate((element) => {
+          const box = element.getBoundingClientRect();
+          const pane = element.closest(".pane")!;
+          const rim = parseFloat(
+            getComputedStyle(pane.querySelector(".rim")!).paddingLeft,
+          );
+          const edge = pane.getBoundingClientRect();
+          return (
+            box.left >= edge.left + rim &&
+            box.right <= edge.right - rim &&
+            box.top >= edge.top + rim &&
+            box.bottom <= edge.bottom - rim
+          );
+        });
+        expect(inside, await text.innerText()).toBe(true);
       }
     });
   }

@@ -1,5 +1,5 @@
 ---
-import Cloth from "../components/Cloth.astro";
+import Pane from "../components/Pane.astro";
 import Skills from "../components/Skills.astro";
 import Timeline from "../components/Timeline.astro";
 import Base from "../layouts/Base.astro";
@@ -20,13 +20,10 @@ import {
   description="Titulaire d’une licence en Organisation et Gestion des Ressources Humaines à l’Université de Lomé, Paul Amedjonekou recherche un stage en RH."
 >
   <nav slot="nav" aria-label="Sections">
-    <ul class="flex flex-wrap gap-x-5 sm:gap-x-7">
+    <ul class="nav-list">
       {sections.map(({ id, title }) => (
         <li>
-          <a
-            href={`#${id}`}
-            class="inline-block py-1.5 decoration-gold decoration-2 underline-offset-8 hover:underline"
-          >
+          <a href={`#${id}`} class="nav-link">
             {title}
           </a>
         </li>
@@ -34,29 +31,18 @@ import {
     </ul>
   </nav>
 
-  <div class="on-dark relative overflow-x-clip">
-    <div class="wrap relative flex flex-col justify-center pt-6 pb-10 sm:pt-12 lg:min-h-[41rem] lg:pt-0 lg:pb-20">
-      <h1 class="name">
-        <span class="name-wide block w-max">Paul</span>{" "}
-        <span class="name-narrow block w-max">Amedjonekou</span>
-      </h1>
-      <p class="mt-7 max-w-xl text-2xl leading-snug text-balance sm:text-3xl">
-        Je recherche un stage en ressources humaines.
-      </p>
-      <a
-        href="#contact"
-        class="mt-7 self-start bg-gold px-7 py-3.5 text-lg font-bold text-indigo hover:bg-white"
-      >
-        Me contacter
-      </a>
-      <Cloth
-        id="tenture"
-        variant="hanging"
-        class="absolute -top-[4.5rem] right-8 hidden h-[calc(100%+3rem)] lg:block"
-      />
-    </div>
-    <Cloth id="bande" variant="band" class="h-20 w-full sm:h-30 lg:hidden" />
-  </div>
+  <Pane id="tenture" hanging>
+    <h1 class="name">
+      <span class="name-wide block w-max">Paul</span>{" "}
+      <span class="name-narrow block w-max">Amedjonekou</span>
+    </h1>
+    <p class="mt-7 text-2xl leading-snug text-balance sm:mt-9 sm:text-3xl">
+      Je recherche un stage en ressources humaines.
+    </p>
+    <a href="#contact" class="button mt-7">
+      Me contacter
+    </a>
+  </Pane>
 
   <section id="profil" aria-labelledby="profil-titre" class="py-20 sm:py-28">
     <div class="wrap grid gap-8 lg:grid-cols-[1fr_2fr]">
@@ -137,21 +123,20 @@ import {
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="contact-titre" class="on-dark">
-    <div class="wrap py-20 sm:py-28">
+  <section id="contact" aria-labelledby="contact-titre">
+    <Pane id="etoffe">
       <h2 id="contact-titre">Contact</h2>
-      <p class="mt-8 text-xl sm:text-2xl">
+      <p class="mt-6 text-xl sm:mt-8 sm:text-2xl">
         Vous proposez un stage en ressources humaines&nbsp;? Écrivez-moi.
       </p>
       <a
         href={`mailto:${email}`}
-        class="condensed mt-6 inline-block text-[min(9.4vw,5.5rem)] leading-tight underline decoration-gold decoration-4 underline-offset-8 hover:text-gold"
+        class="email condensed mt-6 inline-block leading-tight underline decoration-gold decoration-4 underline-offset-8 hover:text-gold"
       >
         <!--email_off-->
         {email}
         <!--/email_off-->
       </a>
-    </div>
-    <Cloth id="lisiere" variant="band" class="h-20 w-full" />
+    </Pane>
   </section>
 </Base>
