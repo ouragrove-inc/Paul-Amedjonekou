@@ -23,5 +23,5 @@
 
 - [x] 4.1 Review screenshots at 360, 768 and 1440 pixels; verify nothing overlaps or is cut off
 - [x] 4.2 Run all checks; verify they pass and the page stays under 200 KB
-- [ ] 4.3 Get approval of the local version; verify it is given before opening the pull request
-- [ ] 4.4 Open a pull request; verify all checks pass
+- [x] 4.3 Get approval of the local version; verify it is given before opening the pull request
+- [x] 4.4 Open a pull request; verify all checks pass
