@@ -1,0 +1,26 @@
+---
+interface Props {
+  title: string;
+  entries: {
+    title: string;
+    place: string;
+    period?: string;
+    details?: string;
+  }[];
+}
+
+const { title, entries } = Astro.props;
+---
+
+<h3 class="text-xl font-bold text-brand">{title}</h3>
+<ul class="mt-4 space-y-8">
+  {entries.map((entry) => (
+    <li>
+      <h4 class="text-lg font-semibold">{entry.title}</h4>
+      <p class="text-muted">
+        {[entry.place, entry.period].filter(Boolean).join(" · ")}
+      </p>
+      {entry.details && <p class="mt-2 max-w-prose">{entry.details}</p>}
+    </li>
+  ))}
+</ul>

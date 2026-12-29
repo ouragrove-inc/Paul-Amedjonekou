@@ -26,16 +26,17 @@ const { title, description } = Astro.props;
       Aller au contenu
     </a>
     <header class="border-b border-line">
-      <div class="mx-auto max-w-4xl px-5 py-4">
+      <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4">
         <a href="/" class="font-semibold text-brand">
           Paul Amedjonekou
         </a>
+        <slot name="nav" />
       </div>
     </header>
     <main
       id="contenu"
       tabindex="-1"
-      class="mx-auto w-full max-w-4xl flex-1 px-5 py-16 outline-none sm:py-24"
+      class="mx-auto w-full max-w-4xl flex-1 px-5 py-10 outline-none sm:py-20"
     >
       <slot />
     </main>

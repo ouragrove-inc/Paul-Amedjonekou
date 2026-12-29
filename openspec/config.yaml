@@ -3,7 +3,8 @@ schema: spec-driven
 context: |
   - Site content is in French. Planning artifacts are in English.
   - This repository is public. Never commit a phone number, home address,
-    original CV file, or an unapproved email address.
+    original CV file, or any email address other than the approved one in
+    src/data/profile.ts.
   - Do not invent experience, dates, results, or testimonials. Leave out
     anything the subject has not confirmed.
   - Never publish photos or posters showing the audience or other people.

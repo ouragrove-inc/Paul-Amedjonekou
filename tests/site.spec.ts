@@ -90,7 +90,9 @@ test.describe("without JavaScript", () => {
     await page.goto("/adresse-inconnue");
     await expect(page.getByRole("main")).toContainText("n’existe pas");
     await page.getByRole("link", { name: "Retour à l’accueil" }).click();
-    await expect(page.getByRole("main")).toContainText("Bienvenue");
+    await expect(page.getByRole("main")).toContainText(
+      "stage en ressources humaines",
+    );
   });
 });
 

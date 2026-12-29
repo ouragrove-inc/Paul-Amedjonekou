@@ -29,7 +29,7 @@
 ## 5. Integration
 
 - [x] 5.1 Run every script from a clean install, plus Trivy with the CI settings; verify all pass
-- [ ] 5.2 Open a pull request; verify `Site checks` and all seven required checks pass
+- [x] 5.2 Open a pull request; verify `Site checks` and all seven required checks pass
 
 ## Workflow follow-up
 

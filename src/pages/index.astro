@@ -1,16 +1,117 @@
 ---
+import Entries from "../components/Entries.astro";
+import Section from "../components/Section.astro";
 import Base from "../layouts/Base.astro";
+import {
+  education,
+  email,
+  experience,
+  sections,
+  skills,
+  talks,
+} from "../data/profile";
+
+const [profil, competences, parcours, conferences, contact] = sections;
 ---
 
 <Base
-  title="Paul Amedjonekou – Portfolio"
-  description="Portfolio de Paul Amedjonekou, à Lomé, au Togo."
+  title="Paul Amedjonekou – Recherche de stage en ressources humaines"
+  description="Titulaire d’une licence en Organisation et Gestion des Ressources Humaines à l’Université de Lomé, Paul Amedjonekou recherche un stage en RH."
 >
-  <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-    Paul Amedjonekou
-  </h1>
-  <p class="mt-6 max-w-prose text-lg text-muted">
-    Bienvenue sur mon portfolio. Mon parcours et mes projets seront bientôt
-    présentés ici.
-  </p>
+  <nav slot="nav" aria-label="Sections">
+    <ul class="flex flex-wrap gap-x-5 text-sm">
+      {sections.map(({ id, title }) => (
+        <li>
+          <a
+            href={`#${id}`}
+            class="inline-block py-1.5 underline-offset-4 hover:underline"
+          >
+            {title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="pb-16 sm:pb-24">
+    <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
+      Paul Amedjonekou
+    </h1>
+    <p class="mt-5 max-w-2xl text-xl text-balance sm:text-2xl">
+      Je recherche un{" "}
+      <strong class="text-brand">stage en ressources humaines</strong>.
+    </p>
+    <p class="mt-3 max-w-prose text-muted">
+      Licence en Organisation et Gestion des Ressources Humaines, Université de
+      Lomé.
+    </p>
+    <a
+      href="#contact"
+      class="mt-8 inline-block bg-brand px-6 py-3 font-semibold text-white hover:bg-ink"
+    >
+      Me contacter
+    </a>
+  </div>
+
+  <Section {...profil}>
+    <p class="max-w-prose text-lg">
+      Je souhaite rejoindre un service RH afin de mettre en pratique mes
+      connaissances en administration du personnel, en recrutement et en
+      communication interne.
+    </p>
+    <p class="mt-4 max-w-prose text-lg">
+      Organisé, discret et à l’aise dans l’animation de groupes, je veux
+      m’intégrer rapidement à une équipe et apporter une contribution concrète
+      aux missions qui me seront confiées.
+    </p>
+  </Section>
+
+  <Section {...competences}>
+    <div class="space-y-8">
+      {skills.map(({ title, items }) => (
+        <div>
+          <h3 class="text-lg font-semibold">{title}</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5 marker:text-brand">
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section {...parcours}>
+    <div>
+      <Entries title="Formation" entries={education} />
+    </div>
+    <div class="mt-10">
+      <Entries title="Expérience et engagements" entries={experience} />
+    </div>
+  </Section>
+
+  <Section {...conferences}>
+    <ul class="space-y-6">
+      {talks.map(({ title, date, dateLabel }) => (
+        <li>
+          <h3 class="text-lg font-semibold">{title}</h3>
+          <p class="text-muted">
+            Conférence en ligne · <time datetime={date}>{dateLabel}</time>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section {...contact}>
+    <p class="max-w-prose text-lg">
+      Vous proposez un stage en ressources humaines&nbsp;? Écrivez-moi.
+    </p>
+    <a
+      href={`mailto:${email}`}
+      class="mt-4 inline-block text-lg font-semibold break-all text-brand underline underline-offset-4"
+    >
+      {email}
+    </a>
+  </Section>
 </Base>
