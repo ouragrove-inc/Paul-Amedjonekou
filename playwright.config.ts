@@ -8,6 +8,6 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   use: { baseURL: url },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  // Serves dist/, so run `npm run build` first.
-  webServer: { command: "npm run preview -- --port 4329", url },
+  // Serves dist/ the way Cloudflare does, so run `npm run build` first.
+  webServer: { command: "npx wrangler dev --port 4329", url },
 });

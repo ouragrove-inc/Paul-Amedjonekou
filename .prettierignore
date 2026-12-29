@@ -3,3 +3,4 @@ openspec/
 dist/
 .astro/
 package-lock.json
+.wrangler/

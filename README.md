@@ -23,6 +23,18 @@ npm test
 
 The tests run against `dist/`, so build first.
 
+## Deployment
+
+The site runs on Cloudflare Workers static assets, configured in `wrangler.jsonc`. To connect it once:
+
+1. In the Cloudflare dashboard, open **Workers & Pages → Create application → GitHub** and select this repository.
+2. Name the Worker `paul-amedjonekou`, with production branch `main`.
+3. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+
+Every merge to `main` then goes live. No Cloudflare token is needed in GitHub.
+
+`public/_headers` blocks all scripts, so Cloudflare features that inject one, such as Web Analytics, will not work.
+
 ## Contributing
 
 `main` only accepts pull requests with passing checks. Changes are planned in `openspec/`.
