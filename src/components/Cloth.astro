@@ -1,0 +1,134 @@
+---
+// An original drawing of cloth sewn from woven strips. Blocks alternate
+// between neighbouring strips, the way strip-woven cloth is assembled.
+interface Props {
+  id: string;
+  variant: "hanging" | "band";
+  class?: string;
+}
+
+const { id, variant, class: className } = Astro.props;
+
+const cell = 40;
+const lengths = [13, 14, 12, 14, 13, 11, 13, 12];
+const wefts = ["bars", "diamond", "comb"];
+
+const block = (strip: number, row: number) => {
+  if ((strip + row) % 2 === 0) return strip % 2 === 0 ? "warp" : "warp-red";
+  return wefts[(strip * 2 + Math.floor(row / 2)) % wefts.length];
+};
+const range = (length: number) => Array.from({ length }, (_, i) => i);
+---
+
+<svg
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+  viewBox={variant === "hanging" ? "0 0 320 584" : undefined}
+  preserveAspectRatio="xMaxYMin meet"
+>
+  <defs>
+    <g id={`${id}-warp`}>
+      <path fill="#2b45c4" d="M0 0h39v40H0z"></path>
+      <path fill="#f6b91a" d="M5 0h3v40H5zM31 0h3v40h-3z"></path>
+      <path fill="#fff" d="M15 0h2v40h-2zM22 0h2v40h-2z"></path>
+    </g>
+    <g id={`${id}-warp-red`}>
+      <path fill="#c93421" d="M0 0h39v40H0z"></path>
+      <path fill="#f6b91a" d="M10 0h4v40h-4zM25 0h4v40h-4z"></path>
+      <path fill="#17194a" d="M18 0h3v40h-3z"></path>
+    </g>
+    <g id={`${id}-bars`}>
+      <path fill="#f6b91a" d="M0 0h39v40H0z"></path>
+      <path fill="#17194a" d="M0 6h39v5H0zM0 29h39v5H0z"></path>
+      <path fill="#c93421" d="M0 16h39v8H0z"></path>
+    </g>
+    <g id={`${id}-diamond`}>
+      <path fill="#fff" d="M0 0h39v40H0z"></path>
+      <path
+        fill="#2b45c4"
+        d="M17 4h5v5h5v5h5v5h5v3h-5v5h-5v5h-5v5h-5v-5h-5v-5H7v-5H2v-3h5v-5h5V9h5z"
+      ></path>
+      <path fill="#f6b91a" d="M15 16h9v9h-9z"></path>
+    </g>
+    <g id={`${id}-comb`}>
+      <path fill="#2b45c4" d="M0 0h39v40H0z"></path>
+      <path
+        fill="#f6b91a"
+        d="M0 0h39v4H0zM0 36h39v4H0zM4 8h4v10H4zM13 8h4v10h-4zM22 8h4v10h-4zM31 8h4v10h-4zM4 22h4v10H4zM13 22h4v10h-4zM22 22h4v10h-4zM31 22h4v10h-4z"
+      ></path>
+    </g>
+    {variant === "band" && (
+      <pattern
+        id={`${id}-tile`}
+        width={cell * 6}
+        height={cell * 6}
+        patternUnits="userSpaceOnUse"
+      >
+        {range(6).map((strip) =>
+          range(6).map((row) => (
+            <use
+              href={`#${id}-${block(strip, row)}`}
+              x={strip * cell}
+              y={row * cell}
+            />
+          )),
+        )}
+      </pattern>
+    )}
+  </defs>
+  {variant === "band" ? (
+    <rect width="100%" height="100%" fill={`url(#${id}-tile)`} />
+  ) : (
+    lengths.map((rows, strip) => (
+      <g class="strip">
+        {range(rows).map((row) => (
+          <use
+            href={`#${id}-${block(strip, row)}`}
+            x={strip * cell}
+            y={row * cell}
+          />
+        ))}
+        <path
+          stroke="#f6b91a"
+          stroke-width="1.5"
+          d={range(8)
+            .map((i) => `M${strip * cell + 2 + i * 5} ${rows * cell}v16`)
+            .join("")}
+        />
+      </g>
+    ))
+  )}
+</svg>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .strip {
+      animation: drop 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+    .strip:nth-of-type(2) {
+      animation-delay: 0.24s;
+    }
+    .strip:nth-of-type(3) {
+      animation-delay: 0.08s;
+    }
+    .strip:nth-of-type(4) {
+      animation-delay: 0.36s;
+    }
+    .strip:nth-of-type(5) {
+      animation-delay: 0.16s;
+    }
+    .strip:nth-of-type(6) {
+      animation-delay: 0.44s;
+    }
+    .strip:nth-of-type(7) {
+      animation-delay: 0.3s;
+    }
+  }
+
+  @keyframes drop {
+    from {
+      transform: translateY(-100%);
+    }
+  }
+</style>

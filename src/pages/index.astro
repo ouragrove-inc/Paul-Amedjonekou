@@ -1,17 +1,18 @@
 ---
-import Entries from "../components/Entries.astro";
-import Section from "../components/Section.astro";
+import Cloth from "../components/Cloth.astro";
+import Skills from "../components/Skills.astro";
+import Timeline from "../components/Timeline.astro";
 import Base from "../layouts/Base.astro";
 import {
   education,
   email,
   experience,
+  hrSkills,
+  languages,
   sections,
-  skills,
   talks,
+  toolSkills,
 } from "../data/profile";
-
-const [profil, competences, parcours, conferences, contact] = sections;
 ---
 
 <Base
@@ -19,12 +20,12 @@ const [profil, competences, parcours, conferences, contact] = sections;
   description="Titulaire d’une licence en Organisation et Gestion des Ressources Humaines à l’Université de Lomé, Paul Amedjonekou recherche un stage en RH."
 >
   <nav slot="nav" aria-label="Sections">
-    <ul class="flex flex-wrap gap-x-5 text-sm">
+    <ul class="flex flex-wrap gap-x-5 sm:gap-x-7">
       {sections.map(({ id, title }) => (
         <li>
           <a
             href={`#${id}`}
-            class="inline-block py-1.5 underline-offset-4 hover:underline"
+            class="inline-block py-1.5 decoration-gold decoration-2 underline-offset-8 hover:underline"
           >
             {title}
           </a>
@@ -33,87 +34,124 @@ const [profil, competences, parcours, conferences, contact] = sections;
     </ul>
   </nav>
 
-  <div class="pb-16 sm:pb-24">
-    <h1 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">
-      Paul Amedjonekou
-    </h1>
-    <p class="mt-5 max-w-2xl text-xl text-balance sm:text-2xl">
-      Je recherche un{" "}
-      <strong class="text-brand">stage en ressources humaines</strong>.
-    </p>
-    <p class="mt-3 max-w-prose text-muted">
-      Licence en Organisation et Gestion des Ressources Humaines, Université de
-      Lomé.
-    </p>
-    <a
-      href="#contact"
-      class="mt-8 inline-block bg-brand px-6 py-3 font-semibold text-white hover:bg-ink"
-    >
-      Me contacter
-    </a>
+  <div class="on-dark relative overflow-x-clip">
+    <div class="wrap relative flex flex-col justify-center pt-6 pb-10 sm:pt-12 lg:min-h-[41rem] lg:pt-0 lg:pb-20">
+      <h1 class="name">
+        <span class="name-wide block w-max">Paul</span>{" "}
+        <span class="name-narrow block w-max">Amedjonekou</span>
+      </h1>
+      <p class="mt-7 max-w-xl text-2xl leading-snug text-balance sm:text-3xl">
+        Je recherche un stage en ressources humaines.
+      </p>
+      <a
+        href="#contact"
+        class="mt-7 self-start bg-gold px-7 py-3.5 text-lg font-bold text-indigo hover:bg-white"
+      >
+        Me contacter
+      </a>
+      <Cloth
+        id="tenture"
+        variant="hanging"
+        class="absolute -top-[4.5rem] right-8 hidden h-[calc(100%+3rem)] lg:block"
+      />
+    </div>
+    <Cloth id="bande" variant="band" class="h-20 w-full sm:h-30 lg:hidden" />
   </div>
 
-  <Section {...profil}>
-    <p class="max-w-prose text-lg">
-      Je souhaite rejoindre un service RH afin de mettre en pratique mes
-      connaissances en administration du personnel, en recrutement et en
-      communication interne.
-    </p>
-    <p class="mt-4 max-w-prose text-lg">
-      Organisé, discret et à l’aise dans l’animation de groupes, je veux
-      m’intégrer rapidement à une équipe et apporter une contribution concrète
-      aux missions qui me seront confiées.
-    </p>
-  </Section>
+  <section id="profil" aria-labelledby="profil-titre" class="py-20 sm:py-28">
+    <div class="wrap grid gap-8 lg:grid-cols-[1fr_2fr]">
+      <h2 id="profil-titre">Profil</h2>
+      <div>
+        <p class="text-2xl leading-snug font-medium text-pretty sm:text-4xl">
+          Je souhaite rejoindre un service RH afin de mettre en pratique mes
+          connaissances en administration du personnel, en recrutement et en
+          communication interne.
+        </p>
+        <p class="mt-8 max-w-prose text-lg text-slate sm:text-xl">
+          Organisé, discret et à l’aise dans l’animation de groupes, je veux
+          m’intégrer rapidement à une équipe et apporter une contribution
+          concrète aux missions qui me seront confiées.
+        </p>
+      </div>
+    </div>
+  </section>
 
-  <Section {...competences}>
-    <div class="space-y-8">
-      {skills.map(({ title, items }) => (
-        <div>
-          <h3 class="text-lg font-semibold">{title}</h3>
-          <ul class="mt-2 list-disc space-y-1 pl-5 marker:text-brand">
-            {items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
+  <section
+    id="competences"
+    aria-labelledby="competences-titre"
+    class="bg-mist py-20 sm:py-28"
+  >
+    <div class="wrap">
+      <h2 id="competences-titre">Compétences</h2>
+      <div class="mt-12 grid gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
+        <Skills title="Ressources humaines" skills={hrSkills} large />
+        <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-1">
+          <Skills title="Communication et outils" skills={toolSkills} />
+          <Skills title="Langues" skills={languages} />
         </div>
-      ))}
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <Section {...parcours}>
-    <div>
-      <Entries title="Formation" entries={education} />
+  <section
+    id="parcours"
+    aria-labelledby="parcours-titre"
+    class="py-20 sm:py-28"
+  >
+    <div class="wrap">
+      <h2 id="parcours-titre">Parcours</h2>
+      <h3 class="mt-12 font-display text-xl font-bold text-royal">Formation</h3>
+      <Timeline entries={education} />
+      <div id="experience" class="mt-20 grid gap-4 lg:grid-cols-4 lg:gap-0">
+        <h3 class="font-display text-xl font-bold text-royal">
+          Expérience et engagements
+        </h3>
+        <div class="lg:col-span-3">
+          <h4 class="text-xl font-bold sm:text-2xl">{experience.title}</h4>
+          <p class="mt-1 text-slate">{experience.place}</p>
+          <p class="mt-2 max-w-prose">{experience.details}</p>
+        </div>
+      </div>
     </div>
-    <div class="mt-10">
-      <Entries title="Expérience et engagements" entries={experience} />
+  </section>
+
+  <section
+    id="conferences"
+    aria-labelledby="conferences-titre"
+    class="on-gold py-20 sm:py-28"
+  >
+    <div class="wrap">
+      <h2 id="conferences-titre">Prises de parole</h2>
+      <ul class="mt-12 grid gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
+        {talks.map(({ title, date, dateLabel }) => (
+          <li>
+            <h3 class="condensed text-4xl leading-[1.05] text-balance sm:text-6xl">
+              {title}
+            </h3>
+            <p class="mt-5 text-lg">
+              Conférence en ligne, <time datetime={date}>{dateLabel}</time>
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
-  </Section>
+  </section>
 
-  <Section {...conferences}>
-    <ul class="space-y-6">
-      {talks.map(({ title, date, dateLabel }) => (
-        <li>
-          <h3 class="text-lg font-semibold">{title}</h3>
-          <p class="text-muted">
-            Conférence en ligne · <time datetime={date}>{dateLabel}</time>
-          </p>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section {...contact}>
-    <p class="max-w-prose text-lg">
-      Vous proposez un stage en ressources humaines&nbsp;? Écrivez-moi.
-    </p>
-    <a
-      href={`mailto:${email}`}
-      class="mt-4 inline-block text-lg font-semibold break-all text-brand underline underline-offset-4"
-    >
-      <!--email_off-->
-      {email}
-      <!--/email_off-->
-    </a>
-  </Section>
+  <section id="contact" aria-labelledby="contact-titre" class="on-dark">
+    <div class="wrap py-20 sm:py-28">
+      <h2 id="contact-titre">Contact</h2>
+      <p class="mt-8 text-xl sm:text-2xl">
+        Vous proposez un stage en ressources humaines&nbsp;? Écrivez-moi.
+      </p>
+      <a
+        href={`mailto:${email}`}
+        class="condensed mt-6 inline-block text-[min(9.4vw,5.5rem)] leading-tight underline decoration-gold decoration-4 underline-offset-8 hover:text-gold"
+      >
+        <!--email_off-->
+        {email}
+        <!--/email_off-->
+      </a>
+    </div>
+    <Cloth id="lisiere" variant="band" class="h-20 w-full" />
+  </section>
 </Base>

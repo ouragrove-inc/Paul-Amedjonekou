@@ -11,73 +11,86 @@ export const sections = [
   { id: "contact", title: "Contact" },
 ] as const;
 
-export const skills = [
+export interface Skill {
+  name: string;
+  detail?: string;
+}
+
+export const hrSkills: Skill[] = [
   {
-    title: "Ressources humaines",
-    items: [
-      "Gestion administrative du personnel : dossiers, contrats, congés",
-      "Appui au recrutement : tri de CV, préparation d’entretiens, rédaction d’offres",
-      "Notions de paie et de droit du travail",
-      "Notions de tableaux de bord RH sur Excel : effectifs, absences",
-    ],
+    name: "Gestion administrative du personnel",
+    detail: "Dossiers, contrats, congés",
   },
   {
-    title: "Communication et outils",
-    items: [
-      "Communication interne : notes, affiches, supports d’information",
-      "Animation de groupes et prise de parole",
-      "Bureautique : Word, Excel, PowerPoint",
-      "Infographie : conception d’affiches, mise en page, impression",
-    ],
+    name: "Appui au recrutement",
+    detail: "Tri de CV, préparation d’entretiens, rédaction d’offres",
   },
+  { name: "Notions de paie et de droit du travail" },
   {
-    title: "Langues",
-    items: [
-      "Français : courant",
-      "Éwé : langue maternelle",
-      "Anglais : niveau élémentaire",
-    ],
+    name: "Notions de tableaux de bord RH sur Excel",
+    detail: "Effectifs, absences",
   },
 ];
 
-interface Entry {
+export const toolSkills: Skill[] = [
+  {
+    name: "Communication interne",
+    detail: "Notes, affiches, supports d’information",
+  },
+  { name: "Animation de groupes et prise de parole" },
+  { name: "Bureautique", detail: "Word, Excel, PowerPoint" },
+  {
+    name: "Infographie",
+    detail: "Conception d’affiches, mise en page, impression",
+  },
+];
+
+export const languages: Skill[] = [
+  { name: "Français", detail: "Courant" },
+  { name: "Éwé", detail: "Langue maternelle" },
+  { name: "Anglais", detail: "Niveau élémentaire" },
+];
+
+export interface Education {
   title: string;
   place: string;
-  period?: string;
+  from: number;
+  to: number;
   details?: string;
 }
 
-export const education: Entry[] = [
+export const education: Education[] = [
   {
     title: "Licence en Organisation et Gestion des Ressources Humaines",
     place: "FASEG, Université de Lomé",
-    period: "2023 – 2026",
+    from: 2023,
+    to: 2026,
     details:
       "Administration du personnel, relations sociales, droit du travail, gestion de la paie, recrutement et communication des organisations.",
   },
   {
     title: "Formation en infographie et sérigraphie",
     place: "Lomé",
-    period: "2024 – 2025",
+    from: 2024,
+    to: 2025,
     details:
       "Conception d’affiches et de supports visuels, impression sur tous types de supports.",
   },
   {
     title: "Baccalauréat série D, mention Bien",
     place: "Togo",
-    period: "2023",
+    from: 2023,
+    to: 2023,
   },
 ];
 
 // The dates are not confirmed yet, so none are shown.
-export const experience: Entry[] = [
-  {
-    title: "Animateur de groupes de préparation aux concours",
-    place: "Lomé",
-    details:
-      "Organisation de séances de révision en petits groupes, répartition des thèmes de travail, suivi de la progression et accompagnement individuel des candidats en difficulté.",
-  },
-];
+export const experience = {
+  title: "Animateur de groupes de préparation aux concours",
+  place: "Lomé",
+  details:
+    "Organisation de séances de révision en petits groupes, répartition des thèmes de travail, suivi de la progression et accompagnement individuel des candidats en difficulté.",
+};
 
 export const talks = [
   {

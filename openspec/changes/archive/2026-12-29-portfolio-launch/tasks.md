@@ -13,7 +13,7 @@
 ## 3. Documentation and integration
 
 - [x] 3.1 Document the Cloudflare setup in `README.md`; verify the settings match `wrangler.jsonc` and `package.json`
-- [ ] 3.2 Open a pull request; verify all checks pass
+- [x] 3.2 Open a pull request; verify all checks pass
 
 ## Workflow follow-up
 

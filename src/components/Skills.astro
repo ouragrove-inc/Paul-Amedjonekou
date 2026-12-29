@@ -1,0 +1,32 @@
+---
+import type { Skill } from "../data/profile";
+
+interface Props {
+  title: string;
+  skills: Skill[];
+  large?: boolean;
+}
+
+const { title, skills, large = false } = Astro.props;
+---
+
+<div>
+  <h3 class="font-display text-xl font-bold text-royal">{title}</h3>
+  <ul class:list={["mt-5", large ? "space-y-7" : "space-y-4"]}>
+    {skills.map(({ name, detail }) => (
+      <li>
+        <p
+          class:list={[
+            "leading-snug font-bold text-balance",
+            large ? "text-2xl sm:text-3xl" : "text-lg",
+          ]}
+        >
+          {name}
+        </p>
+        {detail && (
+          <p class:list={["text-slate", large && "mt-1 text-lg"]}>{detail}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>

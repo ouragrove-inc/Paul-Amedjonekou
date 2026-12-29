@@ -1,4 +1,6 @@
 ---
+import displayFont from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+import textFont from "@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 
 interface Props {
@@ -16,32 +18,33 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#17194a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[displayFont, textFont].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
       href="#contenu"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-20 focus:bg-gold focus:px-4 focus:py-2 focus:font-semibold focus:text-indigo"
     >
       Aller au contenu
     </a>
-    <header class="border-b border-line">
-      <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4">
-        <a href="/" class="font-semibold text-brand">
-          Paul Amedjonekou
-        </a>
-        <slot name="nav" />
+    <header class="on-dark">
+      <div class="wrap relative z-10 py-4">
+        <slot name="nav">
+          <a href="/" class="inline-block py-2 font-semibold">
+            Paul Amedjonekou
+          </a>
+        </slot>
       </div>
     </header>
-    <main
-      id="contenu"
-      tabindex="-1"
-      class="mx-auto w-full max-w-4xl flex-1 px-5 py-10 outline-none sm:py-20"
-    >
+    <main id="contenu" tabindex="-1" class="flex flex-1 flex-col outline-none">
       <slot />
     </main>
-    <footer class="border-t border-line">
-      <p class="mx-auto max-w-4xl px-5 py-6 text-sm text-muted">
+    <footer class="on-dark">
+      <p class="wrap py-6 text-sm">
         © {new Date().getFullYear()} Paul Amedjonekou
       </p>
     </footer>
