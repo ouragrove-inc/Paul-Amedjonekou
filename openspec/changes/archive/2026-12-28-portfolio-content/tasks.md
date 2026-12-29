@@ -18,7 +18,7 @@
 ## 4. Integration
 
 - [x] 4.1 Run format, type check, build and all tests; verify they pass
-- [ ] 4.2 Open a pull request; verify all checks pass
+- [x] 4.2 Open a pull request; verify all checks pass
 
 ## Workflow follow-up
 
